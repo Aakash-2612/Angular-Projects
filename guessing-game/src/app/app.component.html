@@ -1,0 +1,13 @@
+<h1>{{ title }}</h1>
+<input type="number" [(ngModel)]="userGuess" placeholder="Enter your guess" />
+<button (click)="checkGuess()" [disabled]="userGuess == null || gameOver">
+  Check Guess
+</button>
+<h2 [style.color]="messageColor">{{ message }}</h2>
+<div>
+  <h2 [style.color]="attemptColor">Attempts: {{ attempts }}</h2>
+  <h2 [style.color]="attemptLeftColor">Attempts Left: {{ attemptsLeft }}</h2>
+</div>
+@if (gameOver) {
+  <button (click)="resetGame()">Reset Game</button>
+}
